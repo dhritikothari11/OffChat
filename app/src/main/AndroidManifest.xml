@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.aknayak.offchat">
+
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.WRITE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_round"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity android:name=".permissions_grant"/>
+        <activity android:name=".SplashScreenActivity"
+            android:theme="@style/splashScreen"
+            >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".notificationDialog"
+            android:launchMode="singleInstance"
+            android:theme="@style/Theme.Transparent" />
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-7481473691227014~3893856552" />
+
+        <activity android:name=".aboutPage" />
+        <activity android:name=".myProfile" />
+        <activity android:name=".profileCard" />
+        <activity android:name=".AllConcacts" />
+        <activity android:name=".messageViewActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.CALL" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".phone_verification" />
+        <activity android:name=".MainActivity">
+        </activity>
+
+        <service
+            android:name=".services.mainService"
+            android:exported="true"
+            android:enabled="true"
+            android:foregroundServiceType="dataSync|connectedDevice">
+            <intent-filter>
+                <action android:name="com.aknayak.offchat.services.mainService" />
+                <action android:name="com.google.firebase.MESSAGING_SERVICE"/>
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".smsFetcher.SmsBroadcastReceiver"
+            android:exported="true">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
